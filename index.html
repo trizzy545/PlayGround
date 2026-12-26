@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>RING//SWEEP — Saturn Salvage</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--amber:#ffc45a;--cyan:#71e8ff;--ink:#071018}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#02070b;color:#edf7ff;font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif}canvas{display:block}.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start}.brand{display:flex;gap:10px;align-items:center;text-shadow:0 2px 10px #000}.logo{width:44px;height:44px;border:2px solid var(--amber);border-radius:50%;display:grid;place-items:center;transform:rotate(-12deg);box-shadow:0 0 18px #ffc45a66}.logo:after{content:"";width:58px;height:12px;border:2px solid var(--amber);border-radius:50%;position:absolute}.brand strong{display:block;font-size:18px;letter-spacing:3px}.brand span{font-size:10px;color:#a7bac5;letter-spacing:2px}.mission{width:min(390px,42vw);padding:10px 14px;background:linear-gradient(90deg,#071019cc,#07101955);border-left:2px solid var(--cyan);clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}.mission-head{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#a9bbc5}.mission-head b{color:var(--cyan)}.bar{height:7px;margin-top:8px;background:#26343c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#50dff5,#dffcff);box-shadow:0 0 12px #71e8ff}.cross{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%)}.cross:before,.cross:after{content:"";position:absolute;background:#c9f8ffb8;box-shadow:0 0 6px #71e8ff}.cross:before{width:30px;height:1px;left:0;top:15px}.cross:after{height:30px;width:1px;left:15px;top:0}.cross i{position:absolute;width:8px;height:8px;left:11px;top:11px;border:1px solid #fff;border-radius:50%}.bottom{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end}.status{width:280px}.status-row{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#9fb3bd;margin-bottom:6px}.status-row b{color:#fff}.charge{height:4px;background:#26343c}.charge i{display:block;width:100%;height:100%;background:var(--amber);box-shadow:0 0 8px #ffc45a}.help{font-size:10px;text-align:right;color:#a9bbc5;letter-spacing:1.5px;line-height:1.8}.help kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;border:1px solid #71818a;border-radius:3px;background:#101920cc;color:#fff;font-family:inherit;margin:1px}.prompt{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);border:1px solid #71e8ff55;background:#061018cc;padding:9px 15px;font-size:11px;letter-spacing:2px;opacity:0;transition:.15s}.prompt.show{opacity:1}.notice{position:absolute;left:50%;top:18%;transform:translate(-50%,-20px);font-size:13px;letter-spacing:3px;text-align:center;opacity:0;transition:.35s}.notice.show{opacity:1;transform:translate(-50%,0)}.menu{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 70% 35%,#18303b55,transparent 25%),linear-gradient(135deg,#02070bea,#07131aef);pointer-events:auto;transition:.5s}.menu.hidden{opacity:0;pointer-events:none}.menu-card{width:min(620px,calc(100vw - 40px));text-align:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:5px}.menu h1{font-size:clamp(42px,8vw,84px);line-height:.82;margin:18px 0 12px;letter-spacing:-3px}.menu h1 em{display:block;color:var(--amber);font-size:.42em;letter-spacing:14px;font-style:normal;margin-top:18px}.menu p{color:#9fb3bd;max-width:480px;margin:0 auto 28px;line-height:1.7}.start{border:1px solid var(--amber);background:#ffc45a12;color:#fff;padding:15px 34px;font-weight:bold;letter-spacing:3px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}.start:hover{background:var(--amber);color:#101820}.touch{display:none}.damage{position:absolute;inset:0;border:4px solid transparent;transition:.2s}.damage.hit{border-color:#ff6c4a;box-shadow:inset 0 0 80px #ff3b1a88}@media(max-width:700px){.top{top:12px;left:12px;right:12px}.mission{width:48vw;padding:8px}.brand strong{font-size:13px}.brand span{display:none}.logo{width:36px;height:36px}.bottom{left:12px;right:12px;bottom:10px}.status{width:150px}.help{display:none}.touch{display:block;position:absolute;inset:0}.stick{position:absolute;left:18px;bottom:86px;width:100px;height:100px;border:1px solid #a4d3de55;border-radius:50%;pointer-events:auto}.stick i{position:absolute;width:42px;height:42px;left:29px;top:29px;border:1px solid #bcecff;border-radius:50%;background:#71e8ff22}.look-zone{position:absolute;right:0;top:100px;bottom:0;width:55%;pointer-events:auto}.clean-btn{position:absolute;right:24px;bottom:95px;width:74px;height:74px;border:1px solid #ffc45a;border-radius:50%;background:#ffc45a22;color:#fff;pointer-events:auto;font-size:10px;letter-spacing:1px}.prompt{bottom:16%}}
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="hud">
+    <div class="top"><div class="brand"><div class="logo"></div><div><strong>RING//SWEEP</strong><span>EXTRAVEHICLE CLEANUP UNIT</span></div></div><div class="mission"><div class="mission-head"><span>CLEANLINESS</span><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div></div></div>
+    <div class="cross"><i></i></div><div id="prompt" class="prompt">[ E ] COLLECT DEBRIS</div><div id="notice" class="notice">SECTOR 7 — RING FIELD<br><b style="color:#ffc45a">CLEANUP READY</b></div>
+    <div class="bottom"><div class="status"><div class="status-row"><span>SUIT INTEGRITY</span><b id="health">100</b></div><div class="charge"><i id="healthbar"></i></div></div><div class="help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE &nbsp; <kbd>E</kbd> SWEEP<br>MOUSE TO LOOK &nbsp; SHIFT BOOST</div></div>
+    <div id="damage" class="damage"></div>
+  </div>
+  <div id="menu" class="menu"><div class="menu-card"><div class="eyebrow">SATURN ORBITAL RECOVERY</div><h1>RING//SWEEP<em>FIELD OPS</em></h1><p>Clear the orbital debris field. Sweep fragments before they breach the ring containment line.</p><button id="start" class="start">INITIATE SWEEP</button></div></div>
+  <div class="touch"><div id="stick" class="stick"><i id="knob"></i></div><div id="look" class="look-zone"></div><button id="clean" class="clean-btn">SWEEP</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const host=document.getElementById('game');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x02080d);scene.fog=new THREE.FogExp2(0x02080d,.012);
+const camera=new THREE.PerspectiveCamera(74,innerWidth/innerHeight,.1,1000);camera.position.set(0,2,10);
+scene.add(new THREE.HemisphereLight(0xaedfff,0x17120b,1.7));const sun=new THREE.DirectionalLight(0xffe7b0,3);sun.position.set(-30,60,-20);scene.add(sun);
+
+// Stars
+const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<800;i++){const r=180+Math.random()*120,a=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);starPos.push(r*Math.sin(p)*Math.cos(a),r*Math.cos(p),r*Math.sin(p)*Math.sin(a))}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xbfd9df,size:.35,sizeAttenuation:true})));
+
+// Saturn and rings
+const saturn=new THREE.Mesh(new THREE.SphereGeometry(24,48,32),new THREE.MeshStandardMaterial({color:0xc5a778,roughness:.75,metalness:.05}));saturn.position.set(-42,17,-82);saturn.scale.y=.92;scene.add(saturn);
+const ringMat=new THREE.MeshBasicMaterial({color:0xd0b98c,transparent:true,opacity:.55,side:THREE.DoubleSide});
+for(let i=0;i<7;i++){const r=31+i*2.2;const ring=new THREE.Mesh(new THREE.RingGeometry(r,r+.55,128),ringMat);ring.position.copy(saturn.position);ring.rotation.x=1.08;ring.rotation.z=-.12;scene.add(ring)}
+
+// Ground: icy metallic debris field
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180,30,30),new THREE.MeshStandardMaterial({color:0x667179,roughness:.48,metalness:.35}));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;scene.add(ground);
+const pos=ground.geometry.attributes.position;for(let i=0;i<pos.count;i++){pos.setZ(i,(Math.sin(pos.getX(i)*.35)*.16+Math.cos(pos.getY(i)*.28)*.12)*.7)}ground.geometry.computeVertexNormals();
+
+// Grid and rescue beacons
+const grid=new THREE.GridHelper(170,34,0x82b4c0,0x31434a);grid.material.transparent=true;grid.material.opacity=.14;grid.position.y=.02;scene.add(grid);
+const beaconMat=new THREE.MeshBasicMaterial({color:0xffaa45});
+for(let i=0;i<12;i++){const x=(i%4-1.5)*38+(Math.random()-5)*2,z=Math.floor(i/4)*34-34;const b=new THREE.Mesh(new THREE.CylinderGeometry(.08,.14,3,8),beaconMat);b.position.set(x,1.5,z);scene.add(b);const glow=new THREE.PointLight(0xff8a38,2,8);glow.position.copy(b.position);scene.add(glow)}
+
+// Player cleaner model
+const rover=new THREE.Group();
+const body=new THREE.Mesh(new THREE.BoxGeometry(1.5,.25,.9),new THREE.MeshStandardMaterial({color:0xd3d9d7,metalness:.8,roughness:.25}));body.position.y=.55;rover.add(body);
+for(const x of [-.55,.55])for(const z of [-.38,.38]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.18,12),new THREE.MeshStandardMaterial({color:0x11191d,metalness:.7}));w.rotation.z=Math.PI/2;w.position.set(x,.28,z);rover.add(w)}
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.2,8),new THREE.MeshStandardMaterial({color:0x9fb2b6,metalness:.8}));mast.position.set(0,1.15,0);rover.add(mast);const nose=new THREE.Mesh(new THREE.ConeGeometry(.18,.5,8),new THREE.MeshStandardMaterial({color:0xffbe55,emissive:0x4a2300}));nose.position.set(0,1.8,0);rover.add(nose);scene.add(rover);
+
+// Debris objects
+const debris=[],colors=[0x8fa0a3,0xd3aa72,0x59676d,0xbbb0a0];
+for(let i=0;i<26;i++){const g=new THREE.IcosahedronGeometry(.28+Math.random()*(.55),0);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:colors[i%colors.length],roughness:.45,metalness:.5,emissive:0x101820}));m.position.set((Math.random()-.5)*80,Math.random()*1.2+.35,(Math.random()-.5)*80);m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);m.userData.spin=(Math.random()-.5)*.02;m.userData.active=true;scene.add(m);debris.push(m)}
+
+let yaw=0,pitch=0,started=false,health=100,collected=0;const keys={};let target=null,boost=1;
+const menu=document.getElementById('menu'),promptEl=document.getElementById('prompt'),notice=document.getElementById('notice');
+document.getElementById('start').onclick=()=>{started=true;menu.classList.add('hidden');notice.classList.add('show');setTimeout(()=>notice.classList.remove('show'),2600);if(document.pointerLockElement===null&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()};
+renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock()});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement||touchLook){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=Math.max(-1.25,Math.min(.9,pitch))}});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')sweep()});document.addEventListener('keyup',e=>keys[e.code]=false);
+
+function sweep(){if(!started)return;let nearest=null,best=999;for(const d of debris){if(d.userData.active){const dist=camera.position.distanceTo(d.position);if(dist<best&&dist<4.2){nearest=d;best=dist}}}if(nearest){nearest.userData.active=false;collected++;nearest.visible=false;document.getElementById('pct').textContent=Math.round(collected/debris.length*100)+'%';document.getElementById('bar').style.width=(collected/debris.length*100)+'%';for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.05,5,5),new THREE.MeshBasicMaterial({color:0x71e8ff,transparent:true,opacity:.8}));s.position.copy(nearest.position);s.position.y+=i*.12;s.userData.v=new THREE.Vector3((Math.random()-.5)*.08,.05+i*.008,(Math.random()-.5)*.08);scene.add(s);setTimeout(()=>scene.remove(s),700)}if(collected===debris.length){notice.innerHTML='SWEEP COMPLETE<br><b style="color:#ffc45a">FIELD SECURED</b>';notice.classList.add('show')}}}
+
+document.getElementById('clean').ontouchstart=e=>{e.prevent.preventDefault();sweep()};
+
+// Touch controls
+let moveTouch=null,moveX=0,moveY=0,touchLook=false,touchLX=0,touchLY=0;
+const stick=document.getElementById('stick'),knob=document.getElementById('knob');
+stick.addEventListener('touchstart',e=>{moveTouch=e.changedTouches[0].identifier;e.preventDefault()},{passive:false});stick.addEventListener('touchmove',e=>{const t=[...e.changedTouches].find(x=>x.identifier===moveTouch);if(!t)return;const r=stick.getBoundingRect();const dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),len=Math.min(38,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);moveX=Math.cos(a)*len/38;moveY=Math.sin(a)*len/38;knob.style.transform=`translate(${Math.cos(a)*len}px,${Math.sin(a)*len}px)`;e.preventDefault()},{passive:false});stick.addEventListener('touchend',()=>{moveTouch=null;moveX=moveY=0;knob.style.transform=''});
+const look=document.getElementById('look');look.addEventListener('touchstart',e=>{touchLook=true;touchLX=e.touches[0].clientX;touchLY=e.touches[0].clientY},{passive:true});look.addEventListener('touchmove',e=>{yaw-=(e.touches[0].clientX-touchLX)*.004;pitch-=(e.touches[0].clientY-touchLY)*.004;pitch=Math.max(-1.25,Math.min(.9,pitch));touchLX=e.touches[0].clientX;touchLY=e.touches[0].clientY},{passive:true});look.addEventListener('touchend',()=>touchLook=false);
+
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);
+ if(started){boost=keys.ShiftLeft||keys.ShiftRight?1.65:1;const forward=(keys.KeyW?1:0)-(keys.KeyS?1:0)-moveY;const right=(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX;const sin=Math.sin(yaw),cos=Math.cos(yaw);const mx=(right*cos-forward*sin)*dt*5*boost,mz=(right*sin+forward*cos)*dt*5*boost;if(Math.abs(mx)+Math.abs(mz)>0){camera.position.x+=mx;camera.position.z+=mz;rover.position.x+=mx;rover.position.z+=mz;rover.rotation.y=yaw}camera.position.x=Math.max(-80,Math.min(80,camera.position.x));camera.position.z=Math.max(-80,Math.min(80,camera.position.z));rover.position.x=camera.position.x;rover.position.z=camera.position.z;
+ camera.position.y=1.9+Math.sin(performance.now*.006)*.035;camera.rotation.set(pitch,yaw,0,'YXZ');rover.position.y=.05;
+ target=null;let best=999;for(const d of debris){d.rotation.x+=d.userData.spin;d.rotation.z+=d.userData.spin*.7;if(d.userData.active){const dist=camera.position.distanceTo(d.position);if(dist<4.2&&dist<best){target=d;best=dist}}}promptEl.classList.toggle('show',!!target);
+ for(const s of scene.children){if(s.userData.v){s.position.add(s.userData.v)}}
+ }
+ renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
